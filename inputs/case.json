@@ -1,0 +1,237 @@
+{
+  "strips": {
+    "S": {
+      "width": [
+        0,
+        12
+      ],
+      "zones": {
+        "thin": [
+          0,
+          4
+        ],
+        "dense": [
+          4,
+          8
+        ],
+        "end": [
+          8,
+          12
+        ]
+      }
+    },
+    "T": {
+      "width": [
+        0,
+        8
+      ],
+      "zones": {
+        "end": [
+          4,
+          8
+        ]
+      }
+    }
+  },
+  "mounts": {
+    "m1": {
+      "strip": "S",
+      "flip": false,
+      "length": 12
+    },
+    "m2": {
+      "strip": "S",
+      "flip": true,
+      "length": 12
+    },
+    "mT": {
+      "strip": "T",
+      "flip": false,
+      "length": 8
+    }
+  },
+  "reports": [
+    [
+      "low",
+      "m1",
+      [
+        4,
+        6
+      ],
+      "sat",
+      6
+    ],
+    [
+      "high",
+      "m2",
+      [
+        6,
+        8
+      ],
+      "band",
+      [
+        8,
+        9
+      ]
+    ],
+    [
+      "low",
+      "m1",
+      [
+        0,
+        3
+      ],
+      "band",
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      "high",
+      "m2",
+      [
+        9,
+        12
+      ],
+      "band",
+      [
+        0,
+        5
+      ]
+    ],
+    [
+      "high",
+      "mT",
+      [
+        4,
+        8
+      ],
+      "band",
+      [
+        2,
+        3
+      ]
+    ]
+  ],
+  "history": [
+    [
+      "reserveIntact",
+      "S",
+      [
+        8,
+        12
+      ],
+      "archive"
+    ]
+  ],
+  "orders": {
+    "X": {
+      "strip": "S",
+      "allow": [
+        0,
+        7
+      ],
+      "need": [
+        4,
+        6
+      ]
+    },
+    "Y": {
+      "strip": "S",
+      "allow": [
+        1,
+        4
+      ],
+      "need": [
+        0,
+        3
+      ]
+    },
+    "archive": {
+      "strip": "S",
+      "leaveContiguous": [
+        8,
+        12
+      ]
+    }
+  },
+  "inputs": {
+    "requests": [
+      [
+        "askCut",
+        "S",
+        [
+          4,
+          7
+        ],
+        "X"
+      ],
+      [
+        "askCut",
+        "S",
+        [
+          7,
+          10
+        ],
+        "X"
+      ],
+      [
+        "askCut",
+        "S",
+        [
+          0,
+          3
+        ],
+        "Y"
+      ]
+    ],
+    "actual": [
+      "cutActual",
+      "S",
+      [
+        0,
+        3
+      ],
+      "piece3"
+    ],
+    "pickup": [
+      "take",
+      "piece3",
+      "Y"
+    ]
+  },
+  "controls": {
+    "wrongMount": [
+      "high",
+      "m2",
+      [
+        4,
+        6
+      ],
+      "band",
+      [
+        8,
+        9
+      ]
+    ],
+    "duplicate": [
+      "cutActual",
+      "S",
+      [
+        0,
+        3
+      ],
+      "piece3"
+    ],
+    "conflictBypassAttempt": [
+      "askCut",
+      "S",
+      [
+        7,
+        10
+      ],
+      "Y"
+    ]
+  }
+}
