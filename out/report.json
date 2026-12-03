@@ -1,0 +1,2405 @@
+{
+  "meta": {
+    "tool": "witness-bench",
+    "schema": "witness-bench/v1",
+    "version": "0.1.0",
+    "caseSource": "/workspace/inputs/case.json",
+    "counts": {
+      "strips": 2,
+      "mounts": 3,
+      "reports": 5,
+      "orders": 3,
+      "requests": 3,
+      "controls": 3
+    }
+  },
+  "review": {
+    "clusters": [
+      {
+        "key": "S|0,3",
+        "stripId": "S",
+        "entity": {
+          "lo": 0,
+          "hi": 3
+        },
+        "zone": "thin",
+        "observations": [
+          {
+            "id": null,
+            "source": "reports",
+            "index": 2,
+            "probe": "low",
+            "probeStrength": "weak",
+            "mountId": "m1",
+            "stripId": "S",
+            "kind": "band",
+            "local": {
+              "lo": 0,
+              "hi": 3
+            },
+            "entity": {
+              "lo": 0,
+              "hi": 3
+            },
+            "constraint": {
+              "min": 2,
+              "max": 3
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          },
+          {
+            "id": null,
+            "source": "reports",
+            "index": 3,
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "stripId": "S",
+            "kind": "band",
+            "local": {
+              "lo": 9,
+              "hi": 12
+            },
+            "entity": {
+              "lo": 0,
+              "hi": 3
+            },
+            "constraint": {
+              "min": 0,
+              "max": 5
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        ],
+        "validCount": 2,
+        "invalidCount": 0,
+        "fusion": {
+          "min": 2,
+          "max": 3,
+          "conflict": false
+        },
+        "closed": true,
+        "oneSided": false,
+        "conflict": false,
+        "tightenings": [
+          {
+            "probe": "low",
+            "probeStrength": "weak",
+            "mountId": "m1",
+            "observationIndex": 2,
+            "kind": "band",
+            "tightens": true,
+            "alone": {
+              "min": 2,
+              "max": 3
+            },
+            "withoutThis": {
+              "min": 0,
+              "max": 5,
+              "conflict": false
+            },
+            "fused": {
+              "min": 2,
+              "max": 3,
+              "conflict": false
+            },
+            "reason": "收窄量界 [0,5] → [2,3]"
+          },
+          {
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "observationIndex": 3,
+            "kind": "band",
+            "tightens": false,
+            "alone": {
+              "min": 0,
+              "max": 5
+            },
+            "withoutThis": {
+              "min": 2,
+              "max": 3,
+              "conflict": false
+            },
+            "fused": {
+              "min": 2,
+              "max": 3,
+              "conflict": false
+            },
+            "reason": "加入后交集仍为 [2,3]，未收紧（该测头在本段噪声/量程不占优）"
+          }
+        ]
+      },
+      {
+        "key": "S|4,6",
+        "stripId": "S",
+        "entity": {
+          "lo": 4,
+          "hi": 6
+        },
+        "zone": "dense",
+        "observations": [
+          {
+            "id": null,
+            "source": "reports",
+            "index": 0,
+            "probe": "low",
+            "probeStrength": "weak",
+            "mountId": "m1",
+            "stripId": "S",
+            "kind": "sat",
+            "local": {
+              "lo": 4,
+              "hi": 6
+            },
+            "entity": {
+              "lo": 4,
+              "hi": 6
+            },
+            "constraint": {
+              "min": 6,
+              "max": null,
+              "side": "lower"
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          },
+          {
+            "id": null,
+            "source": "reports",
+            "index": 1,
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "stripId": "S",
+            "kind": "band",
+            "local": {
+              "lo": 6,
+              "hi": 8
+            },
+            "entity": {
+              "lo": 4,
+              "hi": 6
+            },
+            "constraint": {
+              "min": 8,
+              "max": 9
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        ],
+        "validCount": 2,
+        "invalidCount": 0,
+        "fusion": {
+          "min": 8,
+          "max": 9,
+          "conflict": false
+        },
+        "closed": true,
+        "oneSided": false,
+        "conflict": false,
+        "tightenings": [
+          {
+            "probe": "low",
+            "probeStrength": "weak",
+            "mountId": "m1",
+            "observationIndex": 0,
+            "kind": "sat",
+            "tightens": false,
+            "alone": {
+              "min": 6,
+              "max": null,
+              "side": "lower"
+            },
+            "withoutThis": {
+              "min": 8,
+              "max": 9,
+              "conflict": false
+            },
+            "fused": {
+              "min": 8,
+              "max": 9,
+              "conflict": false
+            },
+            "reason": "加入后交集仍为 [8,9]，未收紧（该测头在本段噪声/量程不占优）"
+          },
+          {
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "observationIndex": 1,
+            "kind": "band",
+            "tightens": true,
+            "alone": {
+              "min": 8,
+              "max": 9
+            },
+            "withoutThis": {
+              "min": 6,
+              "max": null,
+              "conflict": false
+            },
+            "fused": {
+              "min": 8,
+              "max": 9,
+              "conflict": false
+            },
+            "reason": "把单侧界收敛为闭合带 [8,9]"
+          }
+        ]
+      },
+      {
+        "key": "T|4,8",
+        "stripId": "T",
+        "entity": {
+          "lo": 4,
+          "hi": 8
+        },
+        "zone": "end",
+        "observations": [
+          {
+            "id": null,
+            "source": "reports",
+            "index": 4,
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "mT",
+            "stripId": "T",
+            "kind": "band",
+            "local": {
+              "lo": 4,
+              "hi": 8
+            },
+            "entity": {
+              "lo": 4,
+              "hi": 8
+            },
+            "constraint": {
+              "min": 2,
+              "max": 3
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        ],
+        "validCount": 1,
+        "invalidCount": 0,
+        "fusion": {
+          "min": 2,
+          "max": 3,
+          "conflict": false
+        },
+        "closed": true,
+        "oneSided": false,
+        "conflict": false,
+        "tightenings": [
+          {
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "mT",
+            "observationIndex": 4,
+            "kind": "band",
+            "tightens": true,
+            "alone": {
+              "min": 2,
+              "max": 3
+            },
+            "withoutThis": null,
+            "fused": {
+              "min": 2,
+              "max": 3,
+              "conflict": false
+            },
+            "reason": "该段只有一条有效观测，无相交对象"
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "code": "fusion-closed",
+        "severity": "info",
+        "clusterKey": "S|0,3",
+        "envelope": {
+          "min": 2,
+          "max": 3,
+          "conflict": false
+        },
+        "tighteners": [
+          "low@m1"
+        ],
+        "message": "S [0,3)（thin）：2 条同片同段有效观测相交得闭合量界 [2,3]；真正收紧方：low@m1"
+      },
+      {
+        "code": "strong-probe-no-tightening",
+        "severity": "info",
+        "clusterKey": "S|0,3",
+        "probe": "high",
+        "message": "S [0,3)（thin）：强量程测头 high 的带 [0,5] 未能收紧交集（加入后交集仍为 [2,3]，未收紧（该测头在本段噪声/量程不占优））——该浓淡段高量程噪声/口径不占优"
+      },
+      {
+        "code": "fusion-closed",
+        "severity": "info",
+        "clusterKey": "S|4,6",
+        "envelope": {
+          "min": 8,
+          "max": 9,
+          "conflict": false
+        },
+        "tighteners": [
+          "high@m2"
+        ],
+        "message": "S [4,6)（dense）：2 条同片同段有效观测相交得闭合量界 [8,9]；真正收紧方：high@m2"
+      },
+      {
+        "code": "single-observation",
+        "severity": "info",
+        "clusterKey": "T|4,8",
+        "envelope": {
+          "min": 2,
+          "max": 3
+        },
+        "message": "T [4,8)（end）：仅 high@mT 一条有效观测（[2,3]）；无同段第二条观测，不发生相交"
+      }
+    ],
+    "nearMisses": [],
+    "observations": [
+      {
+        "id": null,
+        "source": "reports",
+        "index": 0,
+        "probe": "low",
+        "probeStrength": "weak",
+        "mountId": "m1",
+        "stripId": "S",
+        "kind": "sat",
+        "local": {
+          "lo": 4,
+          "hi": 6
+        },
+        "entity": {
+          "lo": 4,
+          "hi": 6
+        },
+        "constraint": {
+          "min": 6,
+          "max": null,
+          "side": "lower"
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "id": null,
+        "source": "reports",
+        "index": 1,
+        "probe": "high",
+        "probeStrength": "strong",
+        "mountId": "m2",
+        "stripId": "S",
+        "kind": "band",
+        "local": {
+          "lo": 6,
+          "hi": 8
+        },
+        "entity": {
+          "lo": 4,
+          "hi": 6
+        },
+        "constraint": {
+          "min": 8,
+          "max": 9
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "id": null,
+        "source": "reports",
+        "index": 2,
+        "probe": "low",
+        "probeStrength": "weak",
+        "mountId": "m1",
+        "stripId": "S",
+        "kind": "band",
+        "local": {
+          "lo": 0,
+          "hi": 3
+        },
+        "entity": {
+          "lo": 0,
+          "hi": 3
+        },
+        "constraint": {
+          "min": 2,
+          "max": 3
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "id": null,
+        "source": "reports",
+        "index": 3,
+        "probe": "high",
+        "probeStrength": "strong",
+        "mountId": "m2",
+        "stripId": "S",
+        "kind": "band",
+        "local": {
+          "lo": 9,
+          "hi": 12
+        },
+        "entity": {
+          "lo": 0,
+          "hi": 3
+        },
+        "constraint": {
+          "min": 0,
+          "max": 5
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "id": null,
+        "source": "reports",
+        "index": 4,
+        "probe": "high",
+        "probeStrength": "strong",
+        "mountId": "mT",
+        "stripId": "T",
+        "kind": "band",
+        "local": {
+          "lo": 4,
+          "hi": 8
+        },
+        "entity": {
+          "lo": 4,
+          "hi": 8
+        },
+        "constraint": {
+          "min": 2,
+          "max": 3
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      }
+    ]
+  },
+  "extendedReview": {
+    "clusters": [
+      {
+        "key": "S|0,3",
+        "stripId": "S",
+        "entity": {
+          "lo": 0,
+          "hi": 3
+        },
+        "zone": "thin",
+        "observations": [
+          {
+            "id": null,
+            "source": "reports",
+            "index": 2,
+            "probe": "low",
+            "probeStrength": "weak",
+            "mountId": "m1",
+            "stripId": "S",
+            "kind": "band",
+            "local": {
+              "lo": 0,
+              "hi": 3
+            },
+            "entity": {
+              "lo": 0,
+              "hi": 3
+            },
+            "constraint": {
+              "min": 2,
+              "max": 3
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          },
+          {
+            "id": null,
+            "source": "reports",
+            "index": 3,
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "stripId": "S",
+            "kind": "band",
+            "local": {
+              "lo": 9,
+              "hi": 12
+            },
+            "entity": {
+              "lo": 0,
+              "hi": 3
+            },
+            "constraint": {
+              "min": 0,
+              "max": 5
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        ],
+        "validCount": 2,
+        "invalidCount": 0,
+        "fusion": {
+          "min": 2,
+          "max": 3,
+          "conflict": false
+        },
+        "closed": true,
+        "oneSided": false,
+        "conflict": false,
+        "tightenings": [
+          {
+            "probe": "low",
+            "probeStrength": "weak",
+            "mountId": "m1",
+            "observationIndex": 2,
+            "kind": "band",
+            "tightens": true,
+            "alone": {
+              "min": 2,
+              "max": 3
+            },
+            "withoutThis": {
+              "min": 0,
+              "max": 5,
+              "conflict": false
+            },
+            "fused": {
+              "min": 2,
+              "max": 3,
+              "conflict": false
+            },
+            "reason": "收窄量界 [0,5] → [2,3]"
+          },
+          {
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "observationIndex": 3,
+            "kind": "band",
+            "tightens": false,
+            "alone": {
+              "min": 0,
+              "max": 5
+            },
+            "withoutThis": {
+              "min": 2,
+              "max": 3,
+              "conflict": false
+            },
+            "fused": {
+              "min": 2,
+              "max": 3,
+              "conflict": false
+            },
+            "reason": "加入后交集仍为 [2,3]，未收紧（该测头在本段噪声/量程不占优）"
+          }
+        ]
+      },
+      {
+        "key": "S|4,6",
+        "stripId": "S",
+        "entity": {
+          "lo": 4,
+          "hi": 6
+        },
+        "zone": "dense",
+        "observations": [
+          {
+            "id": null,
+            "source": "reports",
+            "index": 0,
+            "probe": "low",
+            "probeStrength": "weak",
+            "mountId": "m1",
+            "stripId": "S",
+            "kind": "sat",
+            "local": {
+              "lo": 4,
+              "hi": 6
+            },
+            "entity": {
+              "lo": 4,
+              "hi": 6
+            },
+            "constraint": {
+              "min": 6,
+              "max": null,
+              "side": "lower"
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          },
+          {
+            "id": null,
+            "source": "reports",
+            "index": 1,
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "stripId": "S",
+            "kind": "band",
+            "local": {
+              "lo": 6,
+              "hi": 8
+            },
+            "entity": {
+              "lo": 4,
+              "hi": 6
+            },
+            "constraint": {
+              "min": 8,
+              "max": 9
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        ],
+        "validCount": 2,
+        "invalidCount": 0,
+        "fusion": {
+          "min": 8,
+          "max": 9,
+          "conflict": false
+        },
+        "closed": true,
+        "oneSided": false,
+        "conflict": false,
+        "tightenings": [
+          {
+            "probe": "low",
+            "probeStrength": "weak",
+            "mountId": "m1",
+            "observationIndex": 0,
+            "kind": "sat",
+            "tightens": false,
+            "alone": {
+              "min": 6,
+              "max": null,
+              "side": "lower"
+            },
+            "withoutThis": {
+              "min": 8,
+              "max": 9,
+              "conflict": false
+            },
+            "fused": {
+              "min": 8,
+              "max": 9,
+              "conflict": false
+            },
+            "reason": "加入后交集仍为 [8,9]，未收紧（该测头在本段噪声/量程不占优）"
+          },
+          {
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "observationIndex": 1,
+            "kind": "band",
+            "tightens": true,
+            "alone": {
+              "min": 8,
+              "max": 9
+            },
+            "withoutThis": {
+              "min": 6,
+              "max": null,
+              "conflict": false
+            },
+            "fused": {
+              "min": 8,
+              "max": 9,
+              "conflict": false
+            },
+            "reason": "把单侧界收敛为闭合带 [8,9]"
+          }
+        ]
+      },
+      {
+        "key": "S|6,8",
+        "stripId": "S",
+        "entity": {
+          "lo": 6,
+          "hi": 8
+        },
+        "zone": "dense",
+        "observations": [
+          {
+            "id": null,
+            "source": "controls.wrongMount",
+            "index": 5,
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "stripId": "S",
+            "kind": "band",
+            "local": {
+              "lo": 4,
+              "hi": 6
+            },
+            "entity": {
+              "lo": 6,
+              "hi": 8
+            },
+            "constraint": {
+              "min": 8,
+              "max": 9
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        ],
+        "validCount": 1,
+        "invalidCount": 0,
+        "fusion": {
+          "min": 8,
+          "max": 9,
+          "conflict": false
+        },
+        "closed": true,
+        "oneSided": false,
+        "conflict": false,
+        "tightenings": [
+          {
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "m2",
+            "observationIndex": 5,
+            "kind": "band",
+            "tightens": true,
+            "alone": {
+              "min": 8,
+              "max": 9
+            },
+            "withoutThis": null,
+            "fused": {
+              "min": 8,
+              "max": 9,
+              "conflict": false
+            },
+            "reason": "该段只有一条有效观测，无相交对象"
+          }
+        ]
+      },
+      {
+        "key": "T|4,8",
+        "stripId": "T",
+        "entity": {
+          "lo": 4,
+          "hi": 8
+        },
+        "zone": "end",
+        "observations": [
+          {
+            "id": null,
+            "source": "reports",
+            "index": 4,
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "mT",
+            "stripId": "T",
+            "kind": "band",
+            "local": {
+              "lo": 4,
+              "hi": 8
+            },
+            "entity": {
+              "lo": 4,
+              "hi": 8
+            },
+            "constraint": {
+              "min": 2,
+              "max": 3
+            },
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        ],
+        "validCount": 1,
+        "invalidCount": 0,
+        "fusion": {
+          "min": 2,
+          "max": 3,
+          "conflict": false
+        },
+        "closed": true,
+        "oneSided": false,
+        "conflict": false,
+        "tightenings": [
+          {
+            "probe": "high",
+            "probeStrength": "strong",
+            "mountId": "mT",
+            "observationIndex": 4,
+            "kind": "band",
+            "tightens": true,
+            "alone": {
+              "min": 2,
+              "max": 3
+            },
+            "withoutThis": null,
+            "fused": {
+              "min": 2,
+              "max": 3,
+              "conflict": false
+            },
+            "reason": "该段只有一条有效观测，无相交对象"
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "code": "fusion-closed",
+        "severity": "info",
+        "clusterKey": "S|0,3",
+        "envelope": {
+          "min": 2,
+          "max": 3,
+          "conflict": false
+        },
+        "tighteners": [
+          "low@m1"
+        ],
+        "message": "S [0,3)（thin）：2 条同片同段有效观测相交得闭合量界 [2,3]；真正收紧方：low@m1"
+      },
+      {
+        "code": "strong-probe-no-tightening",
+        "severity": "info",
+        "clusterKey": "S|0,3",
+        "probe": "high",
+        "message": "S [0,3)（thin）：强量程测头 high 的带 [0,5] 未能收紧交集（加入后交集仍为 [2,3]，未收紧（该测头在本段噪声/量程不占优））——该浓淡段高量程噪声/口径不占优"
+      },
+      {
+        "code": "fusion-closed",
+        "severity": "info",
+        "clusterKey": "S|4,6",
+        "envelope": {
+          "min": 8,
+          "max": 9,
+          "conflict": false
+        },
+        "tighteners": [
+          "high@m2"
+        ],
+        "message": "S [4,6)（dense）：2 条同片同段有效观测相交得闭合量界 [8,9]；真正收紧方：high@m2"
+      },
+      {
+        "code": "single-observation",
+        "severity": "info",
+        "clusterKey": "S|6,8",
+        "envelope": {
+          "min": 8,
+          "max": 9
+        },
+        "message": "S [6,8)（dense）：仅 high@m2 一条有效观测（[8,9]）；无同段第二条观测，不发生相交"
+      },
+      {
+        "code": "single-observation",
+        "severity": "info",
+        "clusterKey": "T|4,8",
+        "envelope": {
+          "min": 2,
+          "max": 3
+        },
+        "message": "T [4,8)（end）：仅 high@mT 一条有效观测（[2,3]）；无同段第二条观测，不发生相交"
+      }
+    ],
+    "nearMisses": [
+      {
+        "a": "S|4,6",
+        "b": "S|6,8",
+        "kind": "adjacent-endpoint",
+        "overlap": 0,
+        "message": "S|4,6 与 S|6,8 端点相接（半开区间不重叠），非同段，不得相交"
+      }
+    ],
+    "observations": [
+      {
+        "id": null,
+        "source": "reports",
+        "index": 0,
+        "probe": "low",
+        "probeStrength": "weak",
+        "mountId": "m1",
+        "stripId": "S",
+        "kind": "sat",
+        "local": {
+          "lo": 4,
+          "hi": 6
+        },
+        "entity": {
+          "lo": 4,
+          "hi": 6
+        },
+        "constraint": {
+          "min": 6,
+          "max": null,
+          "side": "lower"
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "id": null,
+        "source": "reports",
+        "index": 1,
+        "probe": "high",
+        "probeStrength": "strong",
+        "mountId": "m2",
+        "stripId": "S",
+        "kind": "band",
+        "local": {
+          "lo": 6,
+          "hi": 8
+        },
+        "entity": {
+          "lo": 4,
+          "hi": 6
+        },
+        "constraint": {
+          "min": 8,
+          "max": 9
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "id": null,
+        "source": "reports",
+        "index": 2,
+        "probe": "low",
+        "probeStrength": "weak",
+        "mountId": "m1",
+        "stripId": "S",
+        "kind": "band",
+        "local": {
+          "lo": 0,
+          "hi": 3
+        },
+        "entity": {
+          "lo": 0,
+          "hi": 3
+        },
+        "constraint": {
+          "min": 2,
+          "max": 3
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "id": null,
+        "source": "reports",
+        "index": 3,
+        "probe": "high",
+        "probeStrength": "strong",
+        "mountId": "m2",
+        "stripId": "S",
+        "kind": "band",
+        "local": {
+          "lo": 9,
+          "hi": 12
+        },
+        "entity": {
+          "lo": 0,
+          "hi": 3
+        },
+        "constraint": {
+          "min": 0,
+          "max": 5
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "id": null,
+        "source": "reports",
+        "index": 4,
+        "probe": "high",
+        "probeStrength": "strong",
+        "mountId": "mT",
+        "stripId": "T",
+        "kind": "band",
+        "local": {
+          "lo": 4,
+          "hi": 8
+        },
+        "entity": {
+          "lo": 4,
+          "hi": 8
+        },
+        "constraint": {
+          "min": 2,
+          "max": 3
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "id": null,
+        "source": "controls.wrongMount",
+        "index": 5,
+        "probe": "high",
+        "probeStrength": "strong",
+        "mountId": "m2",
+        "stripId": "S",
+        "kind": "band",
+        "local": {
+          "lo": 4,
+          "hi": 6
+        },
+        "entity": {
+          "lo": 6,
+          "hi": 8
+        },
+        "constraint": {
+          "min": 8,
+          "max": 9
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      }
+    ]
+  },
+  "orderProofs": [
+    {
+      "orderId": "X",
+      "stripId": "S",
+      "segment": {
+        "lo": 4,
+        "hi": 6
+      },
+      "status": "issued",
+      "envelope": {
+        "min": 8,
+        "max": 9,
+        "conflict": false
+      },
+      "certificateId": "CERT-S-4-6-X",
+      "tighteners": [
+        {
+          "probe": "high",
+          "mountId": "m2"
+        }
+      ],
+      "coordinateNote": "含翻向夹装观测：局部坐标已按 mount.flip 反射到实体条坐标后再相交",
+      "conformance": {
+        "status": "not-evaluated",
+        "reason": "case 未提供厚度验收规格"
+      },
+      "spec": null
+    },
+    {
+      "orderId": "Y",
+      "stripId": "S",
+      "segment": {
+        "lo": 0,
+        "hi": 3
+      },
+      "status": "issued",
+      "envelope": {
+        "min": 2,
+        "max": 3,
+        "conflict": false
+      },
+      "certificateId": "CERT-S-0-3-Y",
+      "tighteners": [
+        {
+          "probe": "low",
+          "mountId": "m1"
+        }
+      ],
+      "coordinateNote": "含翻向夹装观测：局部坐标已按 mount.flip 反射到实体条坐标后再相交",
+      "conformance": {
+        "status": "not-evaluated",
+        "reason": "case 未提供厚度验收规格"
+      },
+      "spec": null
+    }
+  ],
+  "certificates": [
+    {
+      "id": "CERT-S-4-6-X",
+      "schema": "witness-bench/v1",
+      "tool": "witness-bench",
+      "orderId": "X",
+      "stripId": "S",
+      "segment": {
+        "lo": 4,
+        "hi": 6
+      },
+      "status": "issued",
+      "envelope": {
+        "min": 8,
+        "max": 9,
+        "conflict": false
+      },
+      "closed": true,
+      "conflict": false,
+      "observations": [
+        {
+          "probe": "low",
+          "mountId": "m1",
+          "local": {
+            "lo": 4,
+            "hi": 6
+          },
+          "kind": "sat",
+          "constraint": {
+            "min": 6,
+            "max": null,
+            "side": "lower"
+          }
+        },
+        {
+          "probe": "high",
+          "mountId": "m2",
+          "local": {
+            "lo": 6,
+            "hi": 8
+          },
+          "kind": "band",
+          "constraint": {
+            "min": 8,
+            "max": 9
+          }
+        }
+      ],
+      "tighteners": [
+        {
+          "probe": "high",
+          "mountId": "m2"
+        }
+      ],
+      "coordinateNote": "含翻向夹装观测：局部坐标已按 mount.flip 反射到实体条坐标后再相交",
+      "conformance": {
+        "status": "not-evaluated",
+        "reason": "case 未提供厚度验收规格"
+      },
+      "spec": null
+    },
+    {
+      "id": "CERT-S-0-3-Y",
+      "schema": "witness-bench/v1",
+      "tool": "witness-bench",
+      "orderId": "Y",
+      "stripId": "S",
+      "segment": {
+        "lo": 0,
+        "hi": 3
+      },
+      "status": "issued",
+      "envelope": {
+        "min": 2,
+        "max": 3,
+        "conflict": false
+      },
+      "closed": true,
+      "conflict": false,
+      "observations": [
+        {
+          "probe": "low",
+          "mountId": "m1",
+          "local": {
+            "lo": 0,
+            "hi": 3
+          },
+          "kind": "band",
+          "constraint": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "probe": "high",
+          "mountId": "m2",
+          "local": {
+            "lo": 9,
+            "hi": 12
+          },
+          "kind": "band",
+          "constraint": {
+            "min": 0,
+            "max": 5
+          }
+        }
+      ],
+      "tighteners": [
+        {
+          "probe": "low",
+          "mountId": "m1"
+        }
+      ],
+      "coordinateNote": "含翻向夹装观测：局部坐标已按 mount.flip 反射到实体条坐标后再相交",
+      "conformance": {
+        "status": "not-evaluated",
+        "reason": "case 未提供厚度验收规格"
+      },
+      "spec": null
+    }
+  ],
+  "ledger": {
+    "strips": [
+      {
+        "id": "S",
+        "width": {
+          "lo": 0,
+          "hi": 12
+        },
+        "zones": {
+          "thin": [
+            0,
+            4
+          ],
+          "dense": [
+            4,
+            8
+          ],
+          "end": [
+            8,
+            12
+          ]
+        },
+        "remaining": [
+          {
+            "lo": 3,
+            "hi": 12
+          }
+        ],
+        "removed": [
+          {
+            "lo": 0,
+            "hi": 3
+          }
+        ],
+        "reservations": [
+          {
+            "id": "archive",
+            "stripId": "S",
+            "interval": {
+              "lo": 8,
+              "hi": 12
+            },
+            "mode": "contiguous",
+            "label": "archive",
+            "sources": [
+              "history",
+              "orders.archive.leaveContiguous"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T",
+        "width": {
+          "lo": 0,
+          "hi": 8
+        },
+        "zones": {
+          "end": [
+            4,
+            8
+          ]
+        },
+        "remaining": [
+          {
+            "lo": 0,
+            "hi": 8
+          }
+        ],
+        "removed": [],
+        "reservations": []
+      }
+    ],
+    "pieces": [
+      {
+        "id": "piece3",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "length": 3,
+        "status": "taken",
+        "mountId": null,
+        "holderOrderId": "Y",
+        "cutSeq": 5,
+        "moves": []
+      }
+    ],
+    "cuts": [
+      {
+        "seq": 5,
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "pieceId": "piece3",
+        "source": "inputs.actual"
+      }
+    ],
+    "requests": [
+      {
+        "seq": 2,
+        "source": "inputs.requests",
+        "stripId": "S",
+        "interval": {
+          "lo": 4,
+          "hi": 7
+        },
+        "orderId": "X",
+        "requestId": null,
+        "state": "planned",
+        "outcome": "ok",
+        "code": "plan-approved",
+        "message": "划样请求已批准（仅安排，未产生实物）：S [4,7) → X",
+        "resolutionMessage": null,
+        "linkedPieceId": null,
+        "decision": {
+          "status": "approved",
+          "codes": [],
+          "blocks": [],
+          "warnings": [],
+          "convention": {
+            "orderId": "X",
+            "strip": "S",
+            "need": {
+              "lo": 4,
+              "hi": 6
+            },
+            "coversNeed": true,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 0,
+              "hi": 7
+            },
+            "cutWithinAllow": true,
+            "needWithinAllow": true,
+            "overlapAllow": 3
+          },
+          "physicalAvailable": true
+        }
+      },
+      {
+        "seq": 3,
+        "source": "inputs.requests",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "orderId": "X",
+        "requestId": null,
+        "state": "rejected",
+        "outcome": "rejected",
+        "code": "overlaps-reservation",
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)",
+        "resolutionMessage": null,
+        "linkedPieceId": null,
+        "decision": {
+          "status": "rejected",
+          "codes": [
+            "overlaps-reservation",
+            "does-not-cover-need"
+          ],
+          "blocks": [
+            {
+              "code": "overlaps-reservation",
+              "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+              "overlap": {
+                "lo": 8,
+                "hi": 10
+              },
+              "reservationId": "archive"
+            },
+            {
+              "code": "does-not-cover-need",
+              "message": "请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)",
+              "need": {
+                "lo": 4,
+                "hi": 6
+              }
+            }
+          ],
+          "warnings": [
+            {
+              "code": "cut-extends-beyond-allow-span",
+              "message": "请求段 [7,10) 超出 X 的谱段/台架允许范围 [0,7)"
+            }
+          ],
+          "convention": {
+            "orderId": "X",
+            "strip": "S",
+            "need": {
+              "lo": 4,
+              "hi": 6
+            },
+            "coversNeed": false,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 0,
+              "hi": 7
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": true,
+            "overlapAllow": 0
+          },
+          "physicalAvailable": true
+        }
+      },
+      {
+        "seq": 4,
+        "source": "inputs.requests",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "orderId": "Y",
+        "requestId": null,
+        "state": "completed",
+        "outcome": "ok",
+        "code": "plan-approved",
+        "message": "划样请求已批准（仅安排，未产生实物）：S [0,3) → Y",
+        "resolutionMessage": "请求与实切 piece3 同截，且已由 Y 凭证明实收；安排已兑现，不再重复切分",
+        "linkedPieceId": "piece3",
+        "decision": {
+          "status": "approved",
+          "codes": [],
+          "blocks": [],
+          "warnings": [],
+          "convention": {
+            "orderId": "Y",
+            "strip": "S",
+            "need": {
+              "lo": 0,
+              "hi": 3
+            },
+            "coversNeed": true,
+            "sameAsNeed": true,
+            "allow": {
+              "lo": 1,
+              "hi": 4
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": false,
+            "overlapAllow": 2
+          },
+          "physicalAvailable": true
+        }
+      },
+      {
+        "seq": 8,
+        "source": "controls.conflictBypassAttempt",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "orderId": "Y",
+        "requestId": null,
+        "state": "rejected",
+        "outcome": "rejected",
+        "code": "overlaps-reservation",
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)",
+        "resolutionMessage": null,
+        "linkedPieceId": null,
+        "decision": {
+          "status": "rejected",
+          "codes": [
+            "overlaps-reservation",
+            "does-not-cover-need"
+          ],
+          "blocks": [
+            {
+              "code": "overlaps-reservation",
+              "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+              "overlap": {
+                "lo": 8,
+                "hi": 10
+              },
+              "reservationId": "archive"
+            },
+            {
+              "code": "does-not-cover-need",
+              "message": "请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)",
+              "need": {
+                "lo": 0,
+                "hi": 3
+              }
+            }
+          ],
+          "warnings": [
+            {
+              "code": "cut-extends-beyond-allow-span",
+              "message": "请求段 [7,10) 超出 Y 的谱段/台架允许范围 [1,4)"
+            }
+          ],
+          "convention": {
+            "orderId": "Y",
+            "strip": "S",
+            "need": {
+              "lo": 0,
+              "hi": 3
+            },
+            "coversNeed": false,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 1,
+              "hi": 4
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": false,
+            "overlapAllow": 0
+          },
+          "physicalAvailable": true
+        }
+      }
+    ],
+    "releases": [
+      {
+        "id": "REL-piece3-Y",
+        "pieceId": "piece3",
+        "orderId": "Y",
+        "stripId": "S",
+        "segment": {
+          "lo": 0,
+          "hi": 3
+        },
+        "certificateId": "CERT-S-0-3-Y",
+        "seq": 6,
+        "status": "released"
+      }
+    ],
+    "log": [
+      {
+        "seq": 1,
+        "at": null,
+        "kind": "reserveIntact",
+        "outcome": "ok",
+        "code": "reservation-registered",
+        "message": "登记原样保留约定 archive：S [8,12)（连续）",
+        "reservation": {
+          "id": "archive",
+          "stripId": "S",
+          "interval": {
+            "lo": 8,
+            "hi": 12
+          },
+          "mode": "contiguous",
+          "label": "archive",
+          "sources": [
+            "history",
+            "orders.archive.leaveContiguous"
+          ]
+        }
+      },
+      {
+        "seq": 2,
+        "kind": "askCut",
+        "source": "inputs.requests",
+        "raw": [
+          "askCut",
+          "S",
+          [
+            4,
+            7
+          ],
+          "X"
+        ],
+        "op": "askCut",
+        "stripId": "S",
+        "interval": {
+          "lo": 4,
+          "hi": 7
+        },
+        "orderId": "X",
+        "requestId": null,
+        "decision": {
+          "status": "approved",
+          "codes": [],
+          "blocks": [],
+          "warnings": [],
+          "infos": [],
+          "convention": {
+            "orderId": "X",
+            "strip": "S",
+            "need": {
+              "lo": 4,
+              "hi": 6
+            },
+            "coversNeed": true,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 0,
+              "hi": 7
+            },
+            "cutWithinAllow": true,
+            "needWithinAllow": true,
+            "overlapAllow": 3
+          },
+          "physicalAvailable": true
+        },
+        "state": "planned",
+        "linkedPieceId": null,
+        "outcome": "ok",
+        "code": "plan-approved",
+        "message": "划样请求已批准（仅安排，未产生实物）：S [4,7) → X",
+        "resolutionMessage": null
+      },
+      {
+        "seq": 3,
+        "kind": "askCut",
+        "source": "inputs.requests",
+        "raw": [
+          "askCut",
+          "S",
+          [
+            7,
+            10
+          ],
+          "X"
+        ],
+        "op": "askCut",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "orderId": "X",
+        "requestId": null,
+        "decision": {
+          "status": "rejected",
+          "codes": [
+            "overlaps-reservation",
+            "does-not-cover-need"
+          ],
+          "blocks": [
+            {
+              "code": "overlaps-reservation",
+              "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+              "overlap": {
+                "lo": 8,
+                "hi": 10
+              },
+              "reservationId": "archive"
+            },
+            {
+              "code": "does-not-cover-need",
+              "message": "请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)",
+              "need": {
+                "lo": 4,
+                "hi": 6
+              }
+            }
+          ],
+          "warnings": [
+            {
+              "code": "cut-extends-beyond-allow-span",
+              "message": "请求段 [7,10) 超出 X 的谱段/台架允许范围 [0,7)"
+            }
+          ],
+          "infos": [],
+          "convention": {
+            "orderId": "X",
+            "strip": "S",
+            "need": {
+              "lo": 4,
+              "hi": 6
+            },
+            "coversNeed": false,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 0,
+              "hi": 7
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": true,
+            "overlapAllow": 0
+          },
+          "physicalAvailable": true
+        },
+        "state": "rejected",
+        "linkedPieceId": null,
+        "outcome": "rejected",
+        "code": "overlaps-reservation",
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)",
+        "resolutionMessage": null
+      },
+      {
+        "seq": 4,
+        "kind": "askCut",
+        "source": "inputs.requests",
+        "raw": [
+          "askCut",
+          "S",
+          [
+            0,
+            3
+          ],
+          "Y"
+        ],
+        "op": "askCut",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "orderId": "Y",
+        "requestId": null,
+        "decision": {
+          "status": "approved",
+          "codes": [],
+          "blocks": [],
+          "warnings": [],
+          "infos": [],
+          "convention": {
+            "orderId": "Y",
+            "strip": "S",
+            "need": {
+              "lo": 0,
+              "hi": 3
+            },
+            "coversNeed": true,
+            "sameAsNeed": true,
+            "allow": {
+              "lo": 1,
+              "hi": 4
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": false,
+            "overlapAllow": 2
+          },
+          "physicalAvailable": true
+        },
+        "state": "completed",
+        "linkedPieceId": "piece3",
+        "outcome": "ok",
+        "code": "plan-approved",
+        "message": "划样请求已批准（仅安排，未产生实物）：S [0,3) → Y",
+        "resolutionMessage": "请求与实切 piece3 同截，且已由 Y 凭证明实收；安排已兑现，不再重复切分"
+      },
+      {
+        "seq": 5,
+        "kind": "cutActual",
+        "source": "inputs.actual",
+        "raw": [
+          "cutActual",
+          "S",
+          [
+            0,
+            3
+          ],
+          "piece3"
+        ],
+        "op": "cutActual",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "pieceId": "piece3",
+        "outcome": "ok",
+        "code": "cut-recorded",
+        "message": "实切登记：S [0,3) → 实体段 piece3（离条，有损）",
+        "piece": {
+          "id": "piece3",
+          "stripId": "S",
+          "interval": {
+            "lo": 0,
+            "hi": 3
+          },
+          "length": 3,
+          "status": "cut",
+          "mountId": null,
+          "holderOrderId": null,
+          "cutSeq": 5,
+          "moves": []
+        }
+      },
+      {
+        "seq": 6,
+        "kind": "take",
+        "source": "inputs.pickup",
+        "raw": [
+          "take",
+          "piece3",
+          "Y"
+        ],
+        "op": "take",
+        "pieceId": "piece3",
+        "orderId": "Y",
+        "outcome": "ok",
+        "code": "released",
+        "message": "出样成立：piece3（[0,3)）凭证明 CERT-S-0-3-Y 由 Y 实收领用",
+        "release": {
+          "id": "REL-piece3-Y",
+          "pieceId": "piece3",
+          "orderId": "Y",
+          "stripId": "S",
+          "segment": {
+            "lo": 0,
+            "hi": 3
+          },
+          "certificateId": "CERT-S-0-3-Y",
+          "seq": 6,
+          "status": "released"
+        }
+      },
+      {
+        "seq": 7,
+        "kind": "cutActual",
+        "source": "controls.duplicate",
+        "raw": [
+          "cutActual",
+          "S",
+          [
+            0,
+            3
+          ],
+          "piece3"
+        ],
+        "op": "cutActual",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "pieceId": "piece3",
+        "outcome": "rejected",
+        "code": "duplicate-cut",
+        "message": "同一截 S [0,3) 已实切为 piece3（#5）；不能重复实切，也不能按测头局部坐标把同一截重分一次",
+        "existingPiece": "piece3",
+        "existingSeq": 5
+      },
+      {
+        "seq": 8,
+        "kind": "askCut",
+        "source": "controls.conflictBypassAttempt",
+        "raw": [
+          "askCut",
+          "S",
+          [
+            7,
+            10
+          ],
+          "Y"
+        ],
+        "op": "askCut",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "orderId": "Y",
+        "requestId": null,
+        "decision": {
+          "status": "rejected",
+          "codes": [
+            "overlaps-reservation",
+            "does-not-cover-need"
+          ],
+          "blocks": [
+            {
+              "code": "overlaps-reservation",
+              "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+              "overlap": {
+                "lo": 8,
+                "hi": 10
+              },
+              "reservationId": "archive"
+            },
+            {
+              "code": "does-not-cover-need",
+              "message": "请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)",
+              "need": {
+                "lo": 0,
+                "hi": 3
+              }
+            }
+          ],
+          "warnings": [
+            {
+              "code": "cut-extends-beyond-allow-span",
+              "message": "请求段 [7,10) 超出 Y 的谱段/台架允许范围 [1,4)"
+            }
+          ],
+          "infos": [],
+          "convention": {
+            "orderId": "Y",
+            "strip": "S",
+            "need": {
+              "lo": 0,
+              "hi": 3
+            },
+            "coversNeed": false,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 1,
+              "hi": 4
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": false,
+            "overlapAllow": 0
+          },
+          "physicalAvailable": true
+        },
+        "state": "rejected",
+        "linkedPieceId": null,
+        "outcome": "rejected",
+        "code": "overlaps-reservation",
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)"
+      }
+    ]
+  },
+  "retention": {
+    "sufficient": true,
+    "verdict": "实体留样当前足以兑现全部已登记约定：连续原样段完好，定宽段或已实收或仍可切。",
+    "strips": [
+      {
+        "stripId": "S",
+        "width": {
+          "lo": 0,
+          "hi": 12
+        },
+        "originalLength": 12,
+        "remaining": [
+          {
+            "lo": 3,
+            "hi": 12
+          }
+        ],
+        "remainingLength": 9,
+        "removed": [
+          {
+            "lo": 0,
+            "hi": 3
+          }
+        ],
+        "removedLength": 3,
+        "reservations": [
+          {
+            "id": "archive",
+            "stripId": "S",
+            "interval": {
+              "lo": 8,
+              "hi": 12
+            },
+            "mode": "contiguous",
+            "label": "archive",
+            "sources": [
+              "history",
+              "orders.archive.leaveContiguous"
+            ],
+            "intact": true,
+            "contiguousInRemaining": true,
+            "fulfillable": true,
+            "cutOverlaps": [],
+            "availableLength": 4
+          }
+        ]
+      },
+      {
+        "stripId": "T",
+        "width": {
+          "lo": 0,
+          "hi": 8
+        },
+        "originalLength": 8,
+        "remaining": [
+          {
+            "lo": 0,
+            "hi": 8
+          }
+        ],
+        "remainingLength": 8,
+        "removed": [],
+        "removedLength": 0,
+        "reservations": []
+      }
+    ],
+    "commitments": [
+      {
+        "kind": "intact-reservation",
+        "id": "archive",
+        "stripId": "S",
+        "interval": {
+          "lo": 8,
+          "hi": 12
+        },
+        "mode": "contiguous",
+        "label": "archive",
+        "sources": [
+          "history",
+          "orders.archive.leaveContiguous"
+        ],
+        "intact": true,
+        "contiguousInRemaining": true,
+        "fulfillable": true,
+        "cutOverlaps": [],
+        "availableLength": 4
+      },
+      {
+        "kind": "segment-need",
+        "orderId": "X",
+        "stripId": "S",
+        "need": {
+          "lo": 4,
+          "hi": 6
+        },
+        "allow": {
+          "lo": 0,
+          "hi": 7
+        },
+        "mode": "segment",
+        "status": "available-to-cut",
+        "pieceId": null,
+        "receivedBy": null,
+        "cuttable": true
+      },
+      {
+        "kind": "segment-need",
+        "orderId": "Y",
+        "stripId": "S",
+        "need": {
+          "lo": 0,
+          "hi": 3
+        },
+        "allow": {
+          "lo": 1,
+          "hi": 4
+        },
+        "mode": "segment",
+        "status": "satisfied-by-received-piece",
+        "pieceId": "piece3",
+        "receivedBy": "Y",
+        "cuttable": false
+      }
+    ],
+    "shortages": []
+  },
+  "controls": [
+    {
+      "name": "wrongMount",
+      "kind": "report",
+      "outcome": "ingested",
+      "code": "observation-mapped",
+      "message": "控制观测换算到实体 S [6,8)（probe=high, mount=m2, flip=true）；与官方同段簇：否（不得相交）",
+      "observation": {
+        "id": null,
+        "source": "controls.wrongMount",
+        "index": 5,
+        "probe": "high",
+        "probeStrength": "strong",
+        "mountId": "m2",
+        "stripId": "S",
+        "kind": "band",
+        "local": {
+          "lo": 4,
+          "hi": 6
+        },
+        "entity": {
+          "lo": 6,
+          "hi": 8
+        },
+        "constraint": {
+          "min": 8,
+          "max": 9
+        },
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "matchesOfficialSegment": false
+    },
+    {
+      "name": "duplicate",
+      "kind": "cutActual",
+      "outcome": "rejected",
+      "code": "duplicate-cut",
+      "message": "同一截 S [0,3) 已实切为 piece3（#5）；不能重复实切，也不能按测头局部坐标把同一截重分一次",
+      "cutSeq": 7
+    },
+    {
+      "name": "conflictBypassAttempt",
+      "kind": "askCut",
+      "outcome": "rejected",
+      "code": "overlaps-reservation",
+      "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)",
+      "requestSeq": 8
+    }
+  ],
+  "releases": [
+    {
+      "id": "REL-piece3-Y",
+      "pieceId": "piece3",
+      "orderId": "Y",
+      "stripId": "S",
+      "segment": {
+        "lo": 0,
+        "hi": 3
+      },
+      "certificateId": "CERT-S-0-3-Y",
+      "seq": 6,
+      "status": "released"
+    }
+  ],
+  "batchDecisions": {
+    "proven": [
+      {
+        "orderId": "X",
+        "stripId": "S",
+        "segment": {
+          "lo": 4,
+          "hi": 6
+        },
+        "envelope": {
+          "min": 8,
+          "max": 9,
+          "conflict": false
+        },
+        "certificateId": "CERT-S-4-6-X",
+        "tighteners": [
+          {
+            "probe": "high",
+            "mountId": "m2"
+          }
+        ],
+        "conformance": {
+          "status": "not-evaluated",
+          "reason": "case 未提供厚度验收规格"
+        }
+      },
+      {
+        "orderId": "Y",
+        "stripId": "S",
+        "segment": {
+          "lo": 0,
+          "hi": 3
+        },
+        "envelope": {
+          "min": 2,
+          "max": 3,
+          "conflict": false
+        },
+        "certificateId": "CERT-S-0-3-Y",
+        "tighteners": [
+          {
+            "probe": "low",
+            "mountId": "m1"
+          }
+        ],
+        "conformance": {
+          "status": "not-evaluated",
+          "reason": "case 未提供厚度验收规格"
+        }
+      }
+    ],
+    "suspended": [
+      {
+        "requestSeq": 3,
+        "source": "inputs.requests",
+        "orderId": "X",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "codes": [
+          "overlaps-reservation",
+          "does-not-cover-need"
+        ],
+        "reasons": [
+          "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+          "请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)"
+        ],
+        "suspension": true,
+        "note": "该批位/抽取安排明确超界或冲突，暂停办理；彼此独立的其他薄段不受影响"
+      },
+      {
+        "requestSeq": 8,
+        "source": "controls.conflictBypassAttempt",
+        "orderId": "Y",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "codes": [
+          "overlaps-reservation",
+          "does-not-cover-need"
+        ],
+        "reasons": [
+          "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+          "请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)"
+        ],
+        "suspension": true,
+        "note": "该批位/抽取安排明确超界或冲突，暂停办理；彼此独立的其他薄段不受影响"
+      },
+      {
+        "control": "conflictBypassAttempt",
+        "orderId": null,
+        "interval": null,
+        "codes": [
+          "overlaps-reservation"
+        ],
+        "reasons": [
+          "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)"
+        ],
+        "suspension": true,
+        "note": "controls 中的改派/绕过尝试被同一闸门拦截"
+      }
+    ],
+    "pendingActions": [
+      {
+        "orderId": "X",
+        "certificateId": "CERT-S-4-6-X",
+        "action": "cut-and-release",
+        "message": "项目 X 的证明已生成（CERT-S-4-6-X，量界 [8,9]），但只有划样安排、尚无实切实体段；需对 S [4,6) 附近办理 cutActual 并登记后才能出样领用"
+      }
+    ]
+  },
+  "qcConclusion": {
+    "provenBatchPositions": [
+      {
+        "orderId": "X",
+        "stripId": "S",
+        "segment": {
+          "lo": 4,
+          "hi": 6
+        },
+        "envelope": {
+          "min": 8,
+          "max": 9,
+          "conflict": false
+        },
+        "certificateId": "CERT-S-4-6-X"
+      },
+      {
+        "orderId": "Y",
+        "stripId": "S",
+        "segment": {
+          "lo": 0,
+          "hi": 3
+        },
+        "envelope": {
+          "min": 2,
+          "max": 3,
+          "conflict": false
+        },
+        "certificateId": "CERT-S-0-3-Y"
+      }
+    ],
+    "suspendedCount": 3,
+    "rejectedRequests": [
+      {
+        "orderId": "X",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "codes": [
+          "overlaps-reservation",
+          "does-not-cover-need"
+        ],
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)"
+      },
+      {
+        "orderId": "Y",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "codes": [
+          "overlaps-reservation",
+          "does-not-cover-need"
+        ],
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)"
+      }
+    ],
+    "releases": [
+      {
+        "orderId": "Y",
+        "pieceId": "piece3",
+        "certificateId": "CERT-S-0-3-Y"
+      }
+    ],
+    "retentionSufficient": true,
+    "retentionVerdict": "实体留样当前足以兑现全部已登记约定：连续原样段完好，定宽段或已实收或仍可切。",
+    "pendingActions": [
+      {
+        "orderId": "X",
+        "certificateId": "CERT-S-4-6-X",
+        "action": "cut-and-release",
+        "message": "项目 X 的证明已生成（CERT-S-4-6-X，量界 [8,9]），但只有划样安排、尚无实切实体段；需对 S [4,6) 附近办理 cutActual 并登记后才能出样领用"
+      }
+    ],
+    "summaryLines": [
+      "可证明批位 2 个：",
+      "- X @ S [4,6) → 厚度 [8,9]（证明 CERT-S-4-6-X；收紧方 high@m2）",
+      "- Y @ S [0,3) → 厚度 [2,3]（证明 CERT-S-0-3-Y；收紧方 low@m1）",
+      "拦截/暂停抽取 2 项：",
+      "- X askCut S [7,10)：overlaps-reservation（请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)）",
+      "- Y askCut S [7,10)：overlaps-reservation（请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)）",
+      "已实办出样 1 项：Y←piece3（CERT-S-0-3-Y）",
+      "实体留样审计：充足。实体留样当前足以兑现全部已登记约定：连续原样段完好，定宽段或已实收或仍可切。"
+    ],
+    "controlsHandled": [
+      {
+        "name": "wrongMount",
+        "kind": "report",
+        "outcome": "ingested",
+        "code": "observation-mapped"
+      },
+      {
+        "name": "duplicate",
+        "kind": "cutActual",
+        "outcome": "rejected",
+        "code": "duplicate-cut"
+      },
+      {
+        "name": "conflictBypassAttempt",
+        "kind": "askCut",
+        "outcome": "rejected",
+        "code": "overlaps-reservation"
+      }
+    ]
+  }
+}

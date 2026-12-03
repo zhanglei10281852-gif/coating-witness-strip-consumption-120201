@@ -1,0 +1,843 @@
+{
+  "ledger": {
+    "strips": [
+      {
+        "id": "S",
+        "width": {
+          "lo": 0,
+          "hi": 12
+        },
+        "zones": {
+          "thin": [
+            0,
+            4
+          ],
+          "dense": [
+            4,
+            8
+          ],
+          "end": [
+            8,
+            12
+          ]
+        },
+        "remaining": [
+          {
+            "lo": 3,
+            "hi": 12
+          }
+        ],
+        "removed": [
+          {
+            "lo": 0,
+            "hi": 3
+          }
+        ],
+        "reservations": [
+          {
+            "id": "archive",
+            "stripId": "S",
+            "interval": {
+              "lo": 8,
+              "hi": 12
+            },
+            "mode": "contiguous",
+            "label": "archive",
+            "sources": [
+              "history",
+              "orders.archive.leaveContiguous"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T",
+        "width": {
+          "lo": 0,
+          "hi": 8
+        },
+        "zones": {
+          "end": [
+            4,
+            8
+          ]
+        },
+        "remaining": [
+          {
+            "lo": 0,
+            "hi": 8
+          }
+        ],
+        "removed": [],
+        "reservations": []
+      }
+    ],
+    "pieces": [
+      {
+        "id": "piece3",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "length": 3,
+        "status": "taken",
+        "mountId": null,
+        "holderOrderId": "Y",
+        "cutSeq": 5,
+        "moves": []
+      }
+    ],
+    "cuts": [
+      {
+        "seq": 5,
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "pieceId": "piece3",
+        "source": "inputs.actual"
+      }
+    ],
+    "requests": [
+      {
+        "seq": 2,
+        "source": "inputs.requests",
+        "stripId": "S",
+        "interval": {
+          "lo": 4,
+          "hi": 7
+        },
+        "orderId": "X",
+        "requestId": null,
+        "state": "planned",
+        "outcome": "ok",
+        "code": "plan-approved",
+        "message": "划样请求已批准（仅安排，未产生实物）：S [4,7) → X",
+        "resolutionMessage": null,
+        "linkedPieceId": null,
+        "decision": {
+          "status": "approved",
+          "codes": [],
+          "blocks": [],
+          "warnings": [],
+          "convention": {
+            "orderId": "X",
+            "strip": "S",
+            "need": {
+              "lo": 4,
+              "hi": 6
+            },
+            "coversNeed": true,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 0,
+              "hi": 7
+            },
+            "cutWithinAllow": true,
+            "needWithinAllow": true,
+            "overlapAllow": 3
+          },
+          "physicalAvailable": true
+        }
+      },
+      {
+        "seq": 3,
+        "source": "inputs.requests",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "orderId": "X",
+        "requestId": null,
+        "state": "rejected",
+        "outcome": "rejected",
+        "code": "overlaps-reservation",
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)",
+        "resolutionMessage": null,
+        "linkedPieceId": null,
+        "decision": {
+          "status": "rejected",
+          "codes": [
+            "overlaps-reservation",
+            "does-not-cover-need"
+          ],
+          "blocks": [
+            {
+              "code": "overlaps-reservation",
+              "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+              "overlap": {
+                "lo": 8,
+                "hi": 10
+              },
+              "reservationId": "archive"
+            },
+            {
+              "code": "does-not-cover-need",
+              "message": "请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)",
+              "need": {
+                "lo": 4,
+                "hi": 6
+              }
+            }
+          ],
+          "warnings": [
+            {
+              "code": "cut-extends-beyond-allow-span",
+              "message": "请求段 [7,10) 超出 X 的谱段/台架允许范围 [0,7)"
+            }
+          ],
+          "convention": {
+            "orderId": "X",
+            "strip": "S",
+            "need": {
+              "lo": 4,
+              "hi": 6
+            },
+            "coversNeed": false,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 0,
+              "hi": 7
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": true,
+            "overlapAllow": 0
+          },
+          "physicalAvailable": true
+        }
+      },
+      {
+        "seq": 4,
+        "source": "inputs.requests",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "orderId": "Y",
+        "requestId": null,
+        "state": "completed",
+        "outcome": "ok",
+        "code": "plan-approved",
+        "message": "划样请求已批准（仅安排，未产生实物）：S [0,3) → Y",
+        "resolutionMessage": "请求与实切 piece3 同截，且已由 Y 凭证明实收；安排已兑现，不再重复切分",
+        "linkedPieceId": "piece3",
+        "decision": {
+          "status": "approved",
+          "codes": [],
+          "blocks": [],
+          "warnings": [],
+          "convention": {
+            "orderId": "Y",
+            "strip": "S",
+            "need": {
+              "lo": 0,
+              "hi": 3
+            },
+            "coversNeed": true,
+            "sameAsNeed": true,
+            "allow": {
+              "lo": 1,
+              "hi": 4
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": false,
+            "overlapAllow": 2
+          },
+          "physicalAvailable": true
+        }
+      },
+      {
+        "seq": 8,
+        "source": "controls.conflictBypassAttempt",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "orderId": "Y",
+        "requestId": null,
+        "state": "rejected",
+        "outcome": "rejected",
+        "code": "overlaps-reservation",
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)",
+        "resolutionMessage": null,
+        "linkedPieceId": null,
+        "decision": {
+          "status": "rejected",
+          "codes": [
+            "overlaps-reservation",
+            "does-not-cover-need"
+          ],
+          "blocks": [
+            {
+              "code": "overlaps-reservation",
+              "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+              "overlap": {
+                "lo": 8,
+                "hi": 10
+              },
+              "reservationId": "archive"
+            },
+            {
+              "code": "does-not-cover-need",
+              "message": "请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)",
+              "need": {
+                "lo": 0,
+                "hi": 3
+              }
+            }
+          ],
+          "warnings": [
+            {
+              "code": "cut-extends-beyond-allow-span",
+              "message": "请求段 [7,10) 超出 Y 的谱段/台架允许范围 [1,4)"
+            }
+          ],
+          "convention": {
+            "orderId": "Y",
+            "strip": "S",
+            "need": {
+              "lo": 0,
+              "hi": 3
+            },
+            "coversNeed": false,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 1,
+              "hi": 4
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": false,
+            "overlapAllow": 0
+          },
+          "physicalAvailable": true
+        }
+      }
+    ],
+    "releases": [
+      {
+        "id": "REL-piece3-Y",
+        "pieceId": "piece3",
+        "orderId": "Y",
+        "stripId": "S",
+        "segment": {
+          "lo": 0,
+          "hi": 3
+        },
+        "certificateId": "CERT-S-0-3-Y",
+        "seq": 6,
+        "status": "released"
+      }
+    ],
+    "log": [
+      {
+        "seq": 1,
+        "at": null,
+        "kind": "reserveIntact",
+        "outcome": "ok",
+        "code": "reservation-registered",
+        "message": "登记原样保留约定 archive：S [8,12)（连续）",
+        "reservation": {
+          "id": "archive",
+          "stripId": "S",
+          "interval": {
+            "lo": 8,
+            "hi": 12
+          },
+          "mode": "contiguous",
+          "label": "archive",
+          "sources": [
+            "history",
+            "orders.archive.leaveContiguous"
+          ]
+        }
+      },
+      {
+        "seq": 2,
+        "kind": "askCut",
+        "source": "inputs.requests",
+        "raw": [
+          "askCut",
+          "S",
+          [
+            4,
+            7
+          ],
+          "X"
+        ],
+        "op": "askCut",
+        "stripId": "S",
+        "interval": {
+          "lo": 4,
+          "hi": 7
+        },
+        "orderId": "X",
+        "requestId": null,
+        "decision": {
+          "status": "approved",
+          "codes": [],
+          "blocks": [],
+          "warnings": [],
+          "infos": [],
+          "convention": {
+            "orderId": "X",
+            "strip": "S",
+            "need": {
+              "lo": 4,
+              "hi": 6
+            },
+            "coversNeed": true,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 0,
+              "hi": 7
+            },
+            "cutWithinAllow": true,
+            "needWithinAllow": true,
+            "overlapAllow": 3
+          },
+          "physicalAvailable": true
+        },
+        "state": "planned",
+        "linkedPieceId": null,
+        "outcome": "ok",
+        "code": "plan-approved",
+        "message": "划样请求已批准（仅安排，未产生实物）：S [4,7) → X",
+        "resolutionMessage": null
+      },
+      {
+        "seq": 3,
+        "kind": "askCut",
+        "source": "inputs.requests",
+        "raw": [
+          "askCut",
+          "S",
+          [
+            7,
+            10
+          ],
+          "X"
+        ],
+        "op": "askCut",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "orderId": "X",
+        "requestId": null,
+        "decision": {
+          "status": "rejected",
+          "codes": [
+            "overlaps-reservation",
+            "does-not-cover-need"
+          ],
+          "blocks": [
+            {
+              "code": "overlaps-reservation",
+              "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+              "overlap": {
+                "lo": 8,
+                "hi": 10
+              },
+              "reservationId": "archive"
+            },
+            {
+              "code": "does-not-cover-need",
+              "message": "请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)",
+              "need": {
+                "lo": 4,
+                "hi": 6
+              }
+            }
+          ],
+          "warnings": [
+            {
+              "code": "cut-extends-beyond-allow-span",
+              "message": "请求段 [7,10) 超出 X 的谱段/台架允许范围 [0,7)"
+            }
+          ],
+          "infos": [],
+          "convention": {
+            "orderId": "X",
+            "strip": "S",
+            "need": {
+              "lo": 4,
+              "hi": 6
+            },
+            "coversNeed": false,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 0,
+              "hi": 7
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": true,
+            "overlapAllow": 0
+          },
+          "physicalAvailable": true
+        },
+        "state": "rejected",
+        "linkedPieceId": null,
+        "outcome": "rejected",
+        "code": "overlaps-reservation",
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 X 的定宽切段 need [4,6)",
+        "resolutionMessage": null
+      },
+      {
+        "seq": 4,
+        "kind": "askCut",
+        "source": "inputs.requests",
+        "raw": [
+          "askCut",
+          "S",
+          [
+            0,
+            3
+          ],
+          "Y"
+        ],
+        "op": "askCut",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "orderId": "Y",
+        "requestId": null,
+        "decision": {
+          "status": "approved",
+          "codes": [],
+          "blocks": [],
+          "warnings": [],
+          "infos": [],
+          "convention": {
+            "orderId": "Y",
+            "strip": "S",
+            "need": {
+              "lo": 0,
+              "hi": 3
+            },
+            "coversNeed": true,
+            "sameAsNeed": true,
+            "allow": {
+              "lo": 1,
+              "hi": 4
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": false,
+            "overlapAllow": 2
+          },
+          "physicalAvailable": true
+        },
+        "state": "completed",
+        "linkedPieceId": "piece3",
+        "outcome": "ok",
+        "code": "plan-approved",
+        "message": "划样请求已批准（仅安排，未产生实物）：S [0,3) → Y",
+        "resolutionMessage": "请求与实切 piece3 同截，且已由 Y 凭证明实收；安排已兑现，不再重复切分"
+      },
+      {
+        "seq": 5,
+        "kind": "cutActual",
+        "source": "inputs.actual",
+        "raw": [
+          "cutActual",
+          "S",
+          [
+            0,
+            3
+          ],
+          "piece3"
+        ],
+        "op": "cutActual",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "pieceId": "piece3",
+        "outcome": "ok",
+        "code": "cut-recorded",
+        "message": "实切登记：S [0,3) → 实体段 piece3（离条，有损）",
+        "piece": {
+          "id": "piece3",
+          "stripId": "S",
+          "interval": {
+            "lo": 0,
+            "hi": 3
+          },
+          "length": 3,
+          "status": "cut",
+          "mountId": null,
+          "holderOrderId": null,
+          "cutSeq": 5,
+          "moves": []
+        }
+      },
+      {
+        "seq": 6,
+        "kind": "take",
+        "source": "inputs.pickup",
+        "raw": [
+          "take",
+          "piece3",
+          "Y"
+        ],
+        "op": "take",
+        "pieceId": "piece3",
+        "orderId": "Y",
+        "outcome": "ok",
+        "code": "released",
+        "message": "出样成立：piece3（[0,3)）凭证明 CERT-S-0-3-Y 由 Y 实收领用",
+        "release": {
+          "id": "REL-piece3-Y",
+          "pieceId": "piece3",
+          "orderId": "Y",
+          "stripId": "S",
+          "segment": {
+            "lo": 0,
+            "hi": 3
+          },
+          "certificateId": "CERT-S-0-3-Y",
+          "seq": 6,
+          "status": "released"
+        }
+      },
+      {
+        "seq": 7,
+        "kind": "cutActual",
+        "source": "controls.duplicate",
+        "raw": [
+          "cutActual",
+          "S",
+          [
+            0,
+            3
+          ],
+          "piece3"
+        ],
+        "op": "cutActual",
+        "stripId": "S",
+        "interval": {
+          "lo": 0,
+          "hi": 3
+        },
+        "pieceId": "piece3",
+        "outcome": "rejected",
+        "code": "duplicate-cut",
+        "message": "同一截 S [0,3) 已实切为 piece3（#5）；不能重复实切，也不能按测头局部坐标把同一截重分一次",
+        "existingPiece": "piece3",
+        "existingSeq": 5
+      },
+      {
+        "seq": 8,
+        "kind": "askCut",
+        "source": "controls.conflictBypassAttempt",
+        "raw": [
+          "askCut",
+          "S",
+          [
+            7,
+            10
+          ],
+          "Y"
+        ],
+        "op": "askCut",
+        "stripId": "S",
+        "interval": {
+          "lo": 7,
+          "hi": 10
+        },
+        "orderId": "Y",
+        "requestId": null,
+        "decision": {
+          "status": "rejected",
+          "codes": [
+            "overlaps-reservation",
+            "does-not-cover-need"
+          ],
+          "blocks": [
+            {
+              "code": "overlaps-reservation",
+              "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充",
+              "overlap": {
+                "lo": 8,
+                "hi": 10
+              },
+              "reservationId": "archive"
+            },
+            {
+              "code": "does-not-cover-need",
+              "message": "请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)",
+              "need": {
+                "lo": 0,
+                "hi": 3
+              }
+            }
+          ],
+          "warnings": [
+            {
+              "code": "cut-extends-beyond-allow-span",
+              "message": "请求段 [7,10) 超出 Y 的谱段/台架允许范围 [1,4)"
+            }
+          ],
+          "infos": [],
+          "convention": {
+            "orderId": "Y",
+            "strip": "S",
+            "need": {
+              "lo": 0,
+              "hi": 3
+            },
+            "coversNeed": false,
+            "sameAsNeed": false,
+            "allow": {
+              "lo": 1,
+              "hi": 4
+            },
+            "cutWithinAllow": false,
+            "needWithinAllow": false,
+            "overlapAllow": 0
+          },
+          "physicalAvailable": true
+        },
+        "state": "rejected",
+        "linkedPieceId": null,
+        "outcome": "rejected",
+        "code": "overlaps-reservation",
+        "message": "请求段侵入原样保留约定 archive（[8,12)，archive），重叠 [8,10)；连续留样不可切断，碎块不能抵充；请求段 [7,10) 未覆盖 Y 的定宽切段 need [0,3)"
+      }
+    ]
+  },
+  "retention": {
+    "sufficient": true,
+    "verdict": "实体留样当前足以兑现全部已登记约定：连续原样段完好，定宽段或已实收或仍可切。",
+    "strips": [
+      {
+        "stripId": "S",
+        "width": {
+          "lo": 0,
+          "hi": 12
+        },
+        "originalLength": 12,
+        "remaining": [
+          {
+            "lo": 3,
+            "hi": 12
+          }
+        ],
+        "remainingLength": 9,
+        "removed": [
+          {
+            "lo": 0,
+            "hi": 3
+          }
+        ],
+        "removedLength": 3,
+        "reservations": [
+          {
+            "id": "archive",
+            "stripId": "S",
+            "interval": {
+              "lo": 8,
+              "hi": 12
+            },
+            "mode": "contiguous",
+            "label": "archive",
+            "sources": [
+              "history",
+              "orders.archive.leaveContiguous"
+            ],
+            "intact": true,
+            "contiguousInRemaining": true,
+            "fulfillable": true,
+            "cutOverlaps": [],
+            "availableLength": 4
+          }
+        ]
+      },
+      {
+        "stripId": "T",
+        "width": {
+          "lo": 0,
+          "hi": 8
+        },
+        "originalLength": 8,
+        "remaining": [
+          {
+            "lo": 0,
+            "hi": 8
+          }
+        ],
+        "remainingLength": 8,
+        "removed": [],
+        "removedLength": 0,
+        "reservations": []
+      }
+    ],
+    "commitments": [
+      {
+        "kind": "intact-reservation",
+        "id": "archive",
+        "stripId": "S",
+        "interval": {
+          "lo": 8,
+          "hi": 12
+        },
+        "mode": "contiguous",
+        "label": "archive",
+        "sources": [
+          "history",
+          "orders.archive.leaveContiguous"
+        ],
+        "intact": true,
+        "contiguousInRemaining": true,
+        "fulfillable": true,
+        "cutOverlaps": [],
+        "availableLength": 4
+      },
+      {
+        "kind": "segment-need",
+        "orderId": "X",
+        "stripId": "S",
+        "need": {
+          "lo": 4,
+          "hi": 6
+        },
+        "allow": {
+          "lo": 0,
+          "hi": 7
+        },
+        "mode": "segment",
+        "status": "available-to-cut",
+        "pieceId": null,
+        "receivedBy": null,
+        "cuttable": true
+      },
+      {
+        "kind": "segment-need",
+        "orderId": "Y",
+        "stripId": "S",
+        "need": {
+          "lo": 0,
+          "hi": 3
+        },
+        "allow": {
+          "lo": 1,
+          "hi": 4
+        },
+        "mode": "segment",
+        "status": "satisfied-by-received-piece",
+        "pieceId": "piece3",
+        "receivedBy": "Y",
+        "cuttable": false
+      }
+    ],
+    "shortages": []
+  }
+}

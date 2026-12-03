@@ -1,0 +1,179 @@
+{
+  "certificates": [
+    {
+      "id": "CERT-S-4-6-X",
+      "schema": "witness-bench/v1",
+      "tool": "witness-bench",
+      "orderId": "X",
+      "stripId": "S",
+      "segment": {
+        "lo": 4,
+        "hi": 6
+      },
+      "status": "issued",
+      "envelope": {
+        "min": 8,
+        "max": 9,
+        "conflict": false
+      },
+      "closed": true,
+      "conflict": false,
+      "observations": [
+        {
+          "probe": "low",
+          "mountId": "m1",
+          "local": {
+            "lo": 4,
+            "hi": 6
+          },
+          "kind": "sat",
+          "constraint": {
+            "min": 6,
+            "max": null,
+            "side": "lower"
+          }
+        },
+        {
+          "probe": "high",
+          "mountId": "m2",
+          "local": {
+            "lo": 6,
+            "hi": 8
+          },
+          "kind": "band",
+          "constraint": {
+            "min": 8,
+            "max": 9
+          }
+        }
+      ],
+      "tighteners": [
+        {
+          "probe": "high",
+          "mountId": "m2"
+        }
+      ],
+      "coordinateNote": "含翻向夹装观测：局部坐标已按 mount.flip 反射到实体条坐标后再相交",
+      "conformance": {
+        "status": "not-evaluated",
+        "reason": "case 未提供厚度验收规格"
+      },
+      "spec": null
+    },
+    {
+      "id": "CERT-S-0-3-Y",
+      "schema": "witness-bench/v1",
+      "tool": "witness-bench",
+      "orderId": "Y",
+      "stripId": "S",
+      "segment": {
+        "lo": 0,
+        "hi": 3
+      },
+      "status": "issued",
+      "envelope": {
+        "min": 2,
+        "max": 3,
+        "conflict": false
+      },
+      "closed": true,
+      "conflict": false,
+      "observations": [
+        {
+          "probe": "low",
+          "mountId": "m1",
+          "local": {
+            "lo": 0,
+            "hi": 3
+          },
+          "kind": "band",
+          "constraint": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "probe": "high",
+          "mountId": "m2",
+          "local": {
+            "lo": 9,
+            "hi": 12
+          },
+          "kind": "band",
+          "constraint": {
+            "min": 0,
+            "max": 5
+          }
+        }
+      ],
+      "tighteners": [
+        {
+          "probe": "low",
+          "mountId": "m1"
+        }
+      ],
+      "coordinateNote": "含翻向夹装观测：局部坐标已按 mount.flip 反射到实体条坐标后再相交",
+      "conformance": {
+        "status": "not-evaluated",
+        "reason": "case 未提供厚度验收规格"
+      },
+      "spec": null
+    }
+  ],
+  "orderProofs": [
+    {
+      "orderId": "X",
+      "stripId": "S",
+      "segment": {
+        "lo": 4,
+        "hi": 6
+      },
+      "status": "issued",
+      "envelope": {
+        "min": 8,
+        "max": 9,
+        "conflict": false
+      },
+      "certificateId": "CERT-S-4-6-X",
+      "tighteners": [
+        {
+          "probe": "high",
+          "mountId": "m2"
+        }
+      ],
+      "coordinateNote": "含翻向夹装观测：局部坐标已按 mount.flip 反射到实体条坐标后再相交",
+      "conformance": {
+        "status": "not-evaluated",
+        "reason": "case 未提供厚度验收规格"
+      },
+      "spec": null
+    },
+    {
+      "orderId": "Y",
+      "stripId": "S",
+      "segment": {
+        "lo": 0,
+        "hi": 3
+      },
+      "status": "issued",
+      "envelope": {
+        "min": 2,
+        "max": 3,
+        "conflict": false
+      },
+      "certificateId": "CERT-S-0-3-Y",
+      "tighteners": [
+        {
+          "probe": "low",
+          "mountId": "m1"
+        }
+      ],
+      "coordinateNote": "含翻向夹装观测：局部坐标已按 mount.flip 反射到实体条坐标后再相交",
+      "conformance": {
+        "status": "not-evaluated",
+        "reason": "case 未提供厚度验收规格"
+      },
+      "spec": null
+    }
+  ]
+}

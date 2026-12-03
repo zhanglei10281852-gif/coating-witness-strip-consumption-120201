@@ -1,0 +1,17 @@
+{
+  "releases": [
+    {
+      "id": "REL-piece3-Y",
+      "pieceId": "piece3",
+      "orderId": "Y",
+      "stripId": "S",
+      "segment": {
+        "lo": 0,
+        "hi": 3
+      },
+      "certificateId": "CERT-S-0-3-Y",
+      "seq": 6,
+      "status": "released"
+    }
+  ]
+}

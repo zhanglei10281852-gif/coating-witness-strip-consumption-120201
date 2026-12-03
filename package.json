@@ -3,10 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./witness-bench.mjs": "./witness-bench.mjs",
+    "./inspect-inputs.mjs": "./inspect-inputs.mjs"
+  },
+  "bin": {
+    "witness-bench": "./witness-bench.mjs"
+  },
   "engines": {
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "inspect": "node inspect-inputs.mjs",
+    "bench": "node witness-bench.mjs run inputs/case.json --out out",
+    "bench:text": "node witness-bench.mjs run inputs/case.json --text",
+    "review": "node witness-bench.mjs review inputs/case.json"
   }
 }
